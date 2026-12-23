@@ -14,7 +14,7 @@ Follow these six phases in strict order whenever building a new website or produ
 
 ## Phase 2: Design Research & 3-Direction Luxury Art Direction
 1. Study 3–5 real design references (`design-intelligence/reference-index.md`) and niche competitors.
-2. Draft 3 distinct creative directions, select the strongest fit, and write `DESIGN.md` (multi-page map, curated Google Fonts pairing, exact optical `clamp()` sizing, 60/30/10 palette, concentric radii, tactile motion rules).
+2. Run `skills/style-direction/SKILL.md`: take the three options for this kind of site, draft 3 distinct creative directions, select the strongest fit, and write `DESIGN.md` from `templates/DESIGN.md` (multi-page map, curated Google Fonts pairing, exact optical `clamp()` sizing, 60/30/10 palette, concentric radii, tactile motion rules).
 
 ## Phase 3: Conversion-First Product & Technical Architecture
 1. Write `ARCHITECTURE.md` (multi-page routes, zero-friction conversion/booking drawers, Supabase tables/RLS, Resend emails, Netlify functions).

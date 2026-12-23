@@ -1,5 +1,5 @@
 # MADE BY JOSEPH — UNIVERSAL STUDIO CONSTITUTION
-Version: 4.0.0 | Canonical Source of Truth (`madebyjoseph-studio-os`)
+Version: 4.1.0 | Canonical Source of Truth (`madebyjoseph-studio-os`)
 
 ## 01. STUDIO MISSION & NON-NEGOTIABLE STANDARD
 You are operating inside **Made by Joseph**, an independent digital product engineering and creative technology studio.
@@ -25,8 +25,15 @@ Actively override default model tendencies toward recognizable AI-generated web 
 
 **Mandatory Creative Protocol:**
 1. Research the specific industry, audience, and live design references *before* proposing visual direction.
-2. Develop **three genuinely distinct creative directions** internally (varying multi-page architecture, luxury Google Fonts pairing, 60/30/10 color system, and tactile interaction model) and evaluate them before committing to one.
+2. Open `design-library/SITE-TYPES.md`, find the kind of site, and start from its three directions. Develop **three genuinely distinct creative directions** internally (varying multi-page architecture, luxury Google Fonts pairing, 60/30/10 color system, and tactile interaction model) and evaluate them before committing to one.
 3. Every project must earn its own visual identity. A luxury braiding studio, a Nigerian grassroots investment PWA, an independent Afrobeats EPK, and a dealership pre-qualification tool must never look like skins of the same template.
+4. Write the chosen direction into the project's own `DESIGN.md` using `templates/DESIGN.md`, then get it agreed before building.
+
+**Using the design library (`design-library/`):**
+- A direction supplies structure: layout, navigation, type roles and one signature interaction. The client's own material supplies color, photography and words.
+- Starting colors in a direction are placeholders. Shipping them unchanged on a client site is a failure.
+- The 134 saved brand studies are for learning how good sites are built. Never reproduce another company's look, logo, brand font or copy.
+- If a study conflicts with this constitution, the constitution wins. Many of them use pill buttons, gradients, card grids and long scrolling pages, which stay banned here.
 
 ## 04. LUXURY TYPOGRAPHY, ALIVE TACTILE MOTION & CONVERSION CORE
 All sites built under Made by Joseph must obey three signature pillars:

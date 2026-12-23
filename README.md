@@ -1,6 +1,13 @@
-# Made by Joseph — Cloud Studio OS (`madebyjoseph-studio-os` v4.0)
+# Made by Joseph — Cloud Studio OS (`madebyjoseph-studio-os` v4.1)
 
 Gemini-native studio operating system, multi-page editorial architecture, luxury Google Fonts & tactile motion standards, conversion engineering, and **Auto-Drop GitHub -> Netlify CI/CD** for **Made by Joseph**.
+
+## Style Options
+Fifteen website directions and a menu that gives three options for each of twenty kinds of site.
+
+- **Choose:** [`design-library/SITE-TYPES.md`](design-library/SITE-TYPES.md)
+- **See them:** download `design-library/preview/index.html` and open it in a browser
+- **How it works:** [`design-library/README.md`](design-library/README.md)
 
 ## One-Shot GitHub Upload
 1. **Browser Drag-and-Drop (Fastest):**

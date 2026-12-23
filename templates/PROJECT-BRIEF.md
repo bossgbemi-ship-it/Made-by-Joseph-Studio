@@ -21,6 +21,7 @@
 ## 4. Art Direction, Luxury Typography & Brand Assets
 - **Existing Brand Colors / Typography / Logos (preserve if provided):**
 - **Selected Luxury Font Pairing (Display + Body + Mono):**
+- **Style Direction chosen from `design-library/SITE-TYPES.md`:**
 - **Desired Aesthetic Direction (editorial luxury, cultural heritage, high-contrast utility, bespoke service, etc.):**
 - **Visual Anti-Patterns to Explicitly Avoid:**
 

@@ -10,6 +10,8 @@ Use these primary archives during **Phase 2 (Design Research)** to study composi
 - **Land-book** (`land-book.com`) — Narrative rhythm and conversion flow across independent brands.
 - **Typewolf** (`typewolf.com`) — Real-world luxury font pairings, optical hierarchy, and editorial typesetting.
 
+- **Studio design library** (`design-library/CATALOG.md`): 134 written brand studies saved in this repo, searchable from the terminal.
+
 ## 2. Sector-Specific Reference Lenses for Made by Joseph
 - **Luxury Beauty & Service Studios (e.g., Braids by Tosin / Kojoda):** Multi-page editorial lookbook + dedicated `/services` configurator + frictionless 2-tap booking drawer + transparent deposit logic.
 - **Independent Music & Cultural Artists (e.g., O.G.A):** Tactile hardware/media-player interfaces, cultural textile geometry (Adire/Kente), direct-to-fan access codes, lightweight performance inside Instagram/TikTok in-app browsers.
