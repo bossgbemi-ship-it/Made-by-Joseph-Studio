@@ -11,11 +11,12 @@ Fifteen website directions and a menu that gives three options for each of twent
 
 ## One-Shot GitHub Upload
 1. **Browser Drag-and-Drop (Fastest):**
-   - Open your `madebyjoseph-studio-os` repository on GitHub -> click **uploading an existing file** -> drag all files and folders inside `madebyjoseph-studio-os/` into the drop box -> commit to `main`.
+   - Open your `Made-by-Joseph-Studio` repository on GitHub -> click **uploading an existing file** -> drag all files and folders inside your studio folder into the drop box -> commit to `main`.
 2. **Or Terminal Auto-Drop:**
    - Mac/Linux: `chmod +x auto-drop.sh && ./auto-drop.sh`
    - Windows PowerShell: `./auto-drop.ps1`
-3. **Wire Auto-Deploy Secrets (Once per Site Repo):**
+3. **Wire Auto-Deploy (Once per Site Repo):**
+   - Copy `automation/.github/workflows/auto-drop-deploy.yml` into the site repo at `.github/workflows/auto-drop-deploy.yml`. Skip this for sites Netlify already deploys from GitHub by itself.
    - In GitHub Repo -> **Settings -> Secrets and variables -> Actions**, add:
      - `NETLIFY_AUTH_TOKEN`
      - `NETLIFY_SITE_ID`
@@ -23,4 +24,4 @@ Fifteen website directions and a menu that gives three options for each of twent
      - `STUDIO_NOTIFY_EMAIL` *(optional, recipient for deploy alerts)*
 
 ## Connect to Gemini
-See **`CONNECTORS.md`** for exact 60-second setup instructions to import `madebyjoseph-studio-os` directly into Gemini.
+See **`CONNECTORS.md`** for exact 60-second setup instructions to import `Made-by-Joseph-Studio` directly into Gemini.

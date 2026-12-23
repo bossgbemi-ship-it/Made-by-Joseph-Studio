@@ -1,0 +1,123 @@
+# Made by Joseph: preview, check, then publish to Netlify.
+#
+# Copy this file into a site's own repo at .github/workflows/auto-drop-deploy.yml
+# On a phone or in the browser: Add file, Create new file, then type that whole path as the name.
+#
+# Pull request: makes a preview and checks it. Nothing goes live.
+# Push to main: makes a preview, checks it, and publishes only if the check passes.
+#
+# Do not use this on a site that Netlify already deploys from GitHub by itself.
+# That site would be published twice, and Netlify's own deploy skips the check.
+name: Auto-Drop Deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    # Pull requests from outside copies of the repo cannot read the Netlify key, so they are skipped.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NETLIFY_CLI: netlify-cli@27.33.0
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          package-manager-cache: false
+
+      - name: Check the Netlify keys are set
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+        run: |
+          for key in NETLIFY_AUTH_TOKEN NETLIFY_SITE_ID; do
+            if [ -z "${!key}" ]; then
+              echo "::error::$key is missing. Add it in Settings, Secrets and variables, Actions."
+              exit 1
+            fi
+          done
+
+      - name: Install the site's packages
+        run: |
+          if [ -f package-lock.json ]; then npm ci
+          elif [ -f package.json ]; then npm install
+          else echo "Plain HTML site, nothing to install."
+          fi
+
+      - name: Make a preview
+        id: preview
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+        run: |
+          npx --yes "$NETLIFY_CLI" deploy --json > "$RUNNER_TEMP/preview.json"
+          url=$(node -p "JSON.parse(require('fs').readFileSync(process.argv[1], 'utf8')).deploy_url" "$RUNNER_TEMP/preview.json")
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          echo "Preview: $url" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Run the studio check on every page
+        env:
+          PREVIEW_URL: ${{ steps.preview.outputs.url }}
+        run: |
+          git clone --quiet --depth 1 https://github.com/bossgbemi-ship-it/Made-by-Joseph-Studio "$RUNNER_TEMP/studio"
+          pages=("")
+          for file in *.html; do
+            case "$file" in '*.html'|index.html|404.html) ;; *) pages+=("$file") ;; esac
+          done
+          cd "$RUNNER_TEMP/studio"
+          npm install --no-save --silent playwright@1.66.1
+          npx playwright install --with-deps chromium
+          failed=0
+          for page in "${pages[@]}"; do
+            node automation/scripts/audit-site.mjs "$PREVIEW_URL/$page" || failed=1
+          done
+          exit $failed
+
+      - name: Publish
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+        run: |
+          npx --yes "$NETLIFY_CLI" deploy --prod --json > "$RUNNER_TEMP/live.json"
+          echo "Published." >> "$GITHUB_STEP_SUMMARY"
+
+      # Optional. Sends only when both email settings exist, and never fails the deploy.
+      - name: Email a receipt
+        if: always() && github.event_name != 'pull_request'
+        continue-on-error: true
+        env:
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          STUDIO_NOTIFY_EMAIL: ${{ secrets.STUDIO_NOTIFY_EMAIL }}
+          RESULT: ${{ job.status }}
+          PREVIEW_URL: ${{ steps.preview.outputs.url }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [ -z "$RESEND_API_KEY" ] || [ -z "$STUDIO_NOTIFY_EMAIL" ]; then
+            echo "Receipt email is not set up, skipping."
+            exit 0
+          fi
+          node -e '
+            const e = process.env;
+            console.log(JSON.stringify({
+              from: "Made by Joseph <deploys@madebyjoseph.com>",
+              to: [e.STUDIO_NOTIFY_EMAIL],
+              subject: `Deploy ${e.RESULT}: ${e.GITHUB_REPOSITORY}`,
+              text: `Result: ${e.RESULT}\nPreview: ${e.PREVIEW_URL || "none"}\nDetails: ${e.RUN_URL}`,
+            }));
+          ' | curl --fail-with-body --silent --show-error https://api.resend.com/emails \
+            -H "Authorization: Bearer $RESEND_API_KEY" -H "Content-Type: application/json" --data-binary @-
