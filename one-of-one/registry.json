@@ -1,0 +1,41 @@
+[
+  {
+    "site": "Made by Joseph",
+    "url": "https://madebyjoseph.com",
+    "direction": "field-manual",
+    "one_thing": "The engine: the six working parts behind every build",
+    "signature": "Press a part of the engine diagram to see what it does and which sites run on it",
+    "main_action_axis": "press",
+    "display_font": "IBM Plex Mono",
+    "ground": "#ECE9E2",
+    "accent": "#A8231A",
+    "navigation": "numbered contents column in the left margin",
+    "checked": "2026-12-26"
+  },
+  {
+    "site": "Kojoda",
+    "url": "https://kojodaa.netlify.app",
+    "direction": null,
+    "one_thing": "A real client's booking page, working inside the home page",
+    "signature": "Try a live booking page in preview mode beside the headline",
+    "main_action_axis": "try in place",
+    "display_font": null,
+    "ground": "#14173A",
+    "accent": "#E8703A",
+    "navigation": "top bar with page links and one white action",
+    "checked": "2026-12-26"
+  },
+  {
+    "site": "O.G.A",
+    "url": "https://ogagbemi.com",
+    "direction": null,
+    "one_thing": "The crowned panther and the OGA crest",
+    "signature": "The panther artwork tears open to reveal the site",
+    "main_action_axis": "tear",
+    "display_font": null,
+    "ground": "#0E0B16",
+    "accent": "#B8924A",
+    "navigation": "single page with a keep it or stream it switch",
+    "checked": "2026-12-26"
+  }
+]

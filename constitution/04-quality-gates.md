@@ -15,6 +15,7 @@ Every site or major feature must be scored honestly with evidence before present
 **Minimum Passing Score:** `90 / 100`
 
 ## Automatic Critical Failures (Instant Rejection Regardless of Score)
+- A signature move already used on another Made by Joseph site (`node one-of-one/tools/check.mjs`).
 - Dumping an entire business into a bloated single-page long-scroll template instead of proper multi-page architecture.
 - Any exposed secret, API key, or missing Supabase RLS policy on sensitive tables.
 - Any broken primary user flow or 404 on internal multi-page routes.
