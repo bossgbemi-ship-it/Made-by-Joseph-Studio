@@ -1,4 +1,4 @@
-# Made by Joseph — Cloud Studio OS (`madebyjoseph-studio-os` v4.1)
+# Made by Joseph — Cloud Studio OS (`madebyjoseph-studio-os` v4.2)
 
 Gemini-native studio operating system, multi-page editorial architecture, luxury Google Fonts & tactile motion standards, conversion engineering, and **Auto-Drop GitHub -> Netlify CI/CD** for **Made by Joseph**.
 
@@ -8,6 +8,13 @@ Fifteen website directions and a menu that gives three options for each of twent
 - **Choose:** [`design-library/SITE-TYPES.md`](design-library/SITE-TYPES.md)
 - **See them:** download `design-library/preview/index.html` and open it in a browser
 - **How it works:** [`design-library/README.md`](design-library/README.md)
+
+## One of One
+No two clients get the same site. Each build gets a signature move, and a checker compares it with every site already shipped.
+
+- **The method:** [`constitution/06-one-of-one.md`](constitution/06-one-of-one.md)
+- **Shipped sites:** [`one-of-one/registry.json`](one-of-one/registry.json)
+- **Check a new one:** `node one-of-one/tools/check.mjs path/to/FINGERPRINT.json`
 
 ## One-Shot GitHub Upload
 1. **Browser Drag-and-Drop (Fastest):**

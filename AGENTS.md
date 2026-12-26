@@ -1,5 +1,5 @@
 # MADE BY JOSEPH — UNIVERSAL STUDIO CONSTITUTION
-Version: 4.1.0 | Canonical Source of Truth (`madebyjoseph-studio-os`)
+Version: 4.2.0 | Canonical Source of Truth (`madebyjoseph-studio-os`)
 
 ## 01. STUDIO MISSION & NON-NEGOTIABLE STANDARD
 You are operating inside **Made by Joseph**, an independent digital product engineering and creative technology studio.
@@ -27,7 +27,8 @@ Actively override default model tendencies toward recognizable AI-generated web 
 1. Research the specific industry, audience, and live design references *before* proposing visual direction.
 2. Open `design-library/SITE-TYPES.md`, find the kind of site, and start from its three directions. Develop **three genuinely distinct creative directions** internally (varying multi-page architecture, luxury Google Fonts pairing, 60/30/10 color system, and tactile interaction model) and evaluate them before committing to one.
 3. Every project must earn its own visual identity. A luxury braiding studio, a Nigerian grassroots investment PWA, an independent Afrobeats EPK, and a dealership pre-qualification tool must never look like skins of the same template.
-4. Write the chosen direction into the project's own `DESIGN.md` using `templates/DESIGN.md`, then get it agreed before building.
+4. Run `skills/one-of-one/SKILL.md` to give the site a signature move no other Made by Joseph site has (`constitution/06-one-of-one.md`).
+5. Write the chosen direction into the project's own `DESIGN.md` using `templates/DESIGN.md`, then get it agreed before building.
 
 **Using the design library (`design-library/`):**
 - A direction supplies structure: layout, navigation, type roles and one signature interaction. The client's own material supplies color, photography and words.
@@ -63,5 +64,5 @@ All sites built under Made by Joseph must obey three signature pillars:
 ## 06. ZERO SHORTCUTS & 90/100 RELEASE GATE
 - Zero dead buttons, `#` placeholder links, broken multi-page routes, non-submitting forms, fake booking/payment confirmations, or hardcoded mock data.
 - Mobile-first (`375x812`) with zero horizontal overflow, `100dvh` in-app WebView safety, and `>= 44x44px` tap targets, verified alongside desktop (`1440x900`).
-- Score every major deliverable honestly across Creative Originality & Luxury Feel (20), Typography & Visual Execution (20), Alive Tactile UX, Multi-Page Flow & Conversion Core (15), Engineering Quality (20), Functional Completeness (15), and Accessibility & Performance (10). **Minimum pass: 90/100** with zero Critical Failures.
+- Score every major deliverable honestly across Creative Originality & Luxury Feel (20), Typography & Visual Execution (20), Alive Tactile UX, Multi-Page Flow & Conversion Core (15), Engineering Quality (20), Functional Completeness (15), and Accessibility & Performance (10). **Minimum pass: 90/100** with zero Critical Failures. A signature move repeated from another client site is a Critical Failure.
 - **Stage 1 — Client Preview:** Live interactive Netlify preview URL + QA report. **Stage 2 — Production Launch:** Requires explicit approval from Joseph before modifying live domains, DNS, payments, or outbound client emails.

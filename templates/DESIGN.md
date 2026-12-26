@@ -41,7 +41,11 @@ Text pairs measured at 4.5:1 or better: [ ]
 - **Longest page, in screen heights (3.5 at most):**
 
 ## Behavior
-- **The one signature interaction:**
+- **The one thing only this client has:**
+- **The one signature interaction made from it:**
+- **How everyone else in the niche does it, and what we changed:**
+- **What the one meaningful color means:**
+- **`FINGERPRINT.json` passes the one-of-one check:** [ ]
 - **Easing:** `cubic-bezier(0.22, 1, 0.36, 1)` everywhere
 - **With reduced motion on:**
 
