@@ -27,7 +27,7 @@ Actively override default model tendencies toward recognizable AI-generated web 
 1. Research the specific industry, audience, and live design references *before* proposing visual direction.
 2. Open `design-library/SITE-TYPES.md`, find the kind of site, and start from its three directions. Develop **three genuinely distinct creative directions** internally (varying multi-page architecture, luxury Google Fonts pairing, 60/30/10 color system, and tactile interaction model) and evaluate them before committing to one.
 3. Every project must earn its own visual identity. A luxury braiding studio, a Nigerian grassroots investment PWA, an independent Afrobeats EPK, and a dealership pre-qualification tool must never look like skins of the same template.
-4. Run `skills/one-of-one/SKILL.md` to give the site a signature move no other Made by Joseph site has (`constitution/06-one-of-one.md`).
+4. Run `skills/one-of-one/SKILL.md` to give the site a signature move no other Made by Joseph site has (`constitution/06-one-of-one.md`). Before that, do the homework in `constitution/07-homework-and-every-screen.md`. Before launch, run `node automation/scripts/screens.mjs <url>` and look at every picture.
 5. Write the chosen direction into the project's own `DESIGN.md` using `templates/DESIGN.md`, then get it agreed before building.
 
 **Using the design library (`design-library/`):**
