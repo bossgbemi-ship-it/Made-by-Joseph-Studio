@@ -30,6 +30,8 @@ Nobody should ever think "this would be better on my phone" or "this would be be
 - **Size in rem, not pixels.** Keep pixels for hairlines and breakpoints. Then one line scales the whole layout for walls and televisions: `@media(min-width:1700px){html{font-size:clamp(16px,min(.94vw,1.68vh),64px)}}`
 - **Check height as well as width.** A phone on its side is wide and still a phone.
 - **Turning the phone keeps your place.** Rotate in the middle of a page and confirm the same item is showing.
+- **Try every way of moving.** Mouse wheel one notch at a time, trackpad, scrollbar, arrow keys and finger. Pages that snap can trap a mouse wheel: one notch moves a little and springs back. Test over the fixed top bar too.
+- **Scrolling is free unless the client's own site locks it.** Leave the next thing peeking in so people know there is more.
 - **Page changes stay smooth.** No frame longer than about 60 milliseconds on a normal laptop.
 
 Run `node automation/scripts/screens.mjs <url> [more urls]`. It takes a picture at all ten sizes and fails if anything runs off the side. Then look at every picture. The script finds overflow, not ugliness.
