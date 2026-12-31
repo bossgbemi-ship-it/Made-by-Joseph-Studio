@@ -1,15 +1,31 @@
-# Made by Joseph — Cloud Studio OS (`madebyjoseph-studio-os` v4.1)
+# Made by Joseph Studio
 
-Gemini-native studio operating system, multi-page editorial architecture, luxury Google Fonts & tactile motion standards, conversion engineering, and **Auto-Drop GitHub -> Netlify CI/CD** for **Made by Joseph**.
+The working rules behind every site I build: design standards, engineering checks and release gates, written so that AI coding tools and people follow the same ones.
 
-## Style Options
+```mermaid
+flowchart LR
+  B[Client brief] --> D[Pick from three<br/>style directions]
+  D --> R[Build under<br/>the studio rules]
+  R --> A[Automated browser audit,<br/>phone and desktop]
+  A -- fails --> R
+  A -- passes --> L[Deploy]
+```
+
+| Part | What it does |
+| :--- | :--- |
+| [`constitution/`](constitution) | Rules for design, engineering, security, quality and motion |
+| [`automation/scripts/audit-site.mjs`](automation/scripts/audit-site.mjs) | Opens a site in a real browser at 375 and 1440 pixels and fails it for errors or overflow |
+| [`design-library/`](design-library) | Fifteen style directions, with three options for each of twenty kinds of site |
+| [`agents/`](agents) and [`skills/`](skills) | Roles and step by step procedures for AI tools |
+
+## Style options
 Fifteen website directions and a menu that gives three options for each of twenty kinds of site.
 
 - **Choose:** [`design-library/SITE-TYPES.md`](design-library/SITE-TYPES.md)
 - **See them:** download `design-library/preview/index.html` and open it in a browser
 - **How it works:** [`design-library/README.md`](design-library/README.md)
 
-## One-Shot GitHub Upload
+## Setup
 1. **Browser Drag-and-Drop (Fastest):**
    - Open your `Made-by-Joseph-Studio` repository on GitHub -> click **uploading an existing file** -> drag all files and folders inside your studio folder into the drop box -> commit to `main`.
 2. **Or Terminal Auto-Drop:**
@@ -23,5 +39,5 @@ Fifteen website directions and a menu that gives three options for each of twent
      - `RESEND_API_KEY` *(optional, for automated deploy receipt emails)*
      - `STUDIO_NOTIFY_EMAIL` *(optional, recipient for deploy alerts)*
 
-## Connect to Gemini
-See **`CONNECTORS.md`** for exact 60-second setup instructions to import `Made-by-Joseph-Studio` directly into Gemini.
+## Connect an AI tool
+See **`CONNECTORS.md`** for the steps to load these rules into Gemini.
